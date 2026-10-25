@@ -239,13 +239,13 @@ The audit log architecture is append-only to maintain UK statutory compliance tr
 
 ## 🛣️ Roadmap Features
 
-- [ ] **Rust Performance Core:** 
-Re-implement heavy 52-week reference period calculations in Rust using PyO3 bindings 
-to accelerate enterprise-scale batch processing.
+- [ ] **HMRC Audit Exports:** 
+Generate official HMRC-compliant XML and CSV reports for statutory 
+record-keeping inspections.
 
-- [ ] **Multi-Tenant SaaS Support:** 
-Expand SQLite architecture to PostgreSQL with tenant isolation for multi-company 
-payroll auditing.
+- [ ] **Real-Time Compliance Alerts:** 
+Implement Webhook, Slack, and email notifications for unlawful rolled-up pay or 
+misclassification risks.
 
 - [ ] **Interactive Frontend Dashboard:** 
 Build a modern web interface in React/Next.js for real-time compliance 
@@ -255,21 +255,21 @@ visualization and analytics.
 Add native sync adapters for major HR and accounting platforms like Xero, 
 QuickBooks, and Sage.
 
-- [ ] **Real-Time Compliance Alerts:** 
-Implement Webhook, Slack, and email notifications for unlawful rolled-up pay or 
-misclassification risks.
-
-- [ ] **HMRC Audit Exports:** 
-Generate official HMRC-compliant XML and CSV reports for statutory 
-record-keeping inspections.
+- [ ] **Automated Anomaly Detection:** 
+Incorporate machine learning to flag unusual shift patterns and proactive 
+worker misclassification warnings.
 
 - [ ] **Worker Self-Service Portal:** 
 Allow irregular workers to log in, view accrued statutory holiday entitlement, 
 and submit leave requests.
 
-- [ ] **Automated Anomaly Detection:** 
-Incorporate machine learning to flag unusual shift patterns and proactive 
-worker misclassification warnings.
+- [ ] **Multi-Tenant SaaS Support:** 
+Expand SQLite architecture to PostgreSQL with tenant isolation for multi-company 
+payroll auditing.
+
+- [ ] **Rust Performance Core:** 
+Re-implement heavy 52-week reference period calculations in Rust using PyO3 bindings 
+to accelerate enterprise-scale batch processing.
 
 ---
 

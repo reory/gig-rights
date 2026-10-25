@@ -2,7 +2,6 @@ from io import BytesIO
 from pathlib import Path
 
 import pytest
-
 from gig_rights.reports.pdf_generator import generate_compliance_pdf
 
 

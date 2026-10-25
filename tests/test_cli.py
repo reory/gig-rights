@@ -2,9 +2,8 @@ import csv
 from unittest.mock import MagicMock, patch
 
 import pytest  # noqa
-from typer.testing import CliRunner
-
 from gig_rights.cli.main import app
+from typer.testing import CliRunner
 
 runner = CliRunner()
 

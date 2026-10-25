@@ -1,14 +1,13 @@
 import pytest
-from hypothesis import given, settings
-from hypothesis import strategies as st
-from pydantic import ValidationError
-
 from gig_rights.core.classification import (
     ClassificationInput,
     ClassificationResult,
     WorkerClassifier,
     WorkerType,
 )
+from hypothesis import given, settings
+from hypothesis import strategies as st
+from pydantic import ValidationError
 
 
 class TestWorkerClassifierUnit:

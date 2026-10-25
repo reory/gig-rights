@@ -2,9 +2,6 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-from hypothesis import given, settings
-from hypothesis import strategies as st
-
 from gig_rights.core.calculators.rolled_up import RolledUpPayCalculator
 from gig_rights.core.classification import WorkerType
 from gig_rights.core.models import (
@@ -12,6 +9,8 @@ from gig_rights.core.models import (
     PayPeriod,
     Worker,
 )
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 
 @pytest.fixture
