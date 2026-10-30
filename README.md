@@ -1,4 +1,5 @@
 # 📒 Gig-Rights
+
 ![Last Commit](https://img.shields.io/github/last-commit/reory/gig-rights?cacheSeconds=60)
 ![Repo Size](https://img.shields.io/github/repo-size/reory/gig-rights?cacheSeconds=60)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -9,7 +10,44 @@
 ![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
 [![Typer](https://img.shields.io/badge/CLI-Typer-009485?style=flat-square&logo=python&logoColor=white)](https://typer.tiangolo.com/)
 
-GigRights is a UK statutory holiday compliance and audit engine (2026 rules) for irregular, part-year, and fixed-hours workers. It features decimal-precision calculations, immutable SQLite audit logs, a FastAPI service, a Typer CLI, and ReportLab PDF generation.
+GigRights is a UK statutory holiday compliance and audit engine for irregular, part-year, and fixed-hours workers. It features decimal-precision calculations, immutable SQLite audit logs, a FastAPI service, a Typer CLI, and ReportLab PDF generation.
+
+---
+
+## 🕵🏼 The Issue
+
+UK holiday entitlement regulations for irregular-hours and part-year
+workers are complex.
+
+Employers must correctly classify workers, apply the appropriate
+calculation method, and maintain records that can withstand regulatory
+or legal scrutiny.
+
+Spreadsheet-based workflows are prone to errors, difficult to audit,
+and often lack historical traceability.
+
+## ✅ The Solution
+
+Gig-Rights provides a compliance-focused calculation engine that
+automatically classifies workers, calculates statutory holiday
+entitlements, and records every calculation in an immutable audit log.
+
+The result is a transparent and verifiable system that helps reduce
+compliance risk while simplifying payroll operations.
+
+---
+
+## 📑 Table of Contents
+
+- [Key Features](#-key-features)
+- [Project Directory Structure](#-project-directory-structure)
+- [Installation & Setup](#️-installation--setup)
+- [Usage](#️-usage)
+- [Docker & Makefile Setup](#-docker--makefile-setup)
+- [Testing & Code Coverage](#-testing--code-coverage)
+- [API Testing & Example Payloads](#-api-testing--example-payloads)
+- [Developer Notes & Database Inspection](#-developer-notes--database-inspection)
+- [Roadmap Features](#️-roadmap-features)
 
 ---
 
@@ -18,8 +56,8 @@ GigRights is a UK statutory holiday compliance and audit engine (2026 rules) for
 Automatically categorizes workers into regular_fixed, irregular_hours, or part_year based on contract terms and shift variability, protecting against unlawful rolled-up pay applications.
 
 ---
-
-## 🧮 Multiple Calculation Strategies:
+<details>
+  <summary>🧮 Multiple Calculation Strategies:</summary>
 
 - **12.07% Statutory Accrual:** 
 Implements standard percentage accrual for irregular/part-year workers.
@@ -37,10 +75,12 @@ Comprehensive command-line utility for local operations and batch `CSV` payroll 
 Generates professional `ReportLab` compliance statements and payslip breakdowns.
 - **Rigorously Tested:** 
 Comprehensive unit tests and property-based invariant tests using pytest and hypothesis.
+</details>
 
 ---
 
-## 📁 Project Directory Structure
+<details>
+  <summary>📁 Project Directory Structure</summary>
 ```text
 gig-rights
 |
@@ -85,16 +125,19 @@ gig-rights
 ├── pyproject.toml         # Package definition & dependencies
 └── README.md              # Project overview
 ```
+</details>
 
 ---
 
-## 🛠️ Installation & Setup
-Clone the repository and navigate to the project root.
-```text
-git clone [https://github.com/reory/gig-rights.git](https://github.com/reory/gig-rights.git)
+<details>
+  <summary>🛠️ Installation & Setup</summary>
+
+- Clone the repository and navigate to the project root.
+```bash
+git clone https://github.com/reory/gig-rights.git
 cd gig-rights
 ```
-- Ensure Python 3.12+ is installed (configured via .python-version for Python 3.14 compatibility).
+- Ensure Python 3.10+ is installed (configured via .python-version for Python 3.14 compatibility).
 
 ### Install dependencies using pip:
 ```Bash
@@ -126,10 +169,12 @@ gig-rights calculate --worker-id W-001 --hours 37.5 --pay 750.0 --start 2026-07-
 ```Bash
 gig-rights batch-csv data/test_pay_periods.csv
 ```
+</details>
 
 ---
 
-## 🐳 Docker & Makefile Setup
+<details>
+  <summary>🐳 Docker & Makefile Setup</summary>
 
 For containerized execution and quick task automation, **Gig-Rights** includes a `Dockerfile`, `docker-compose.yml`, and a `Makefile`.
 
@@ -159,6 +204,7 @@ docker compose down
 | `make cli-batch` | Run CSV batch processor inside container |
 | `make down` | Stop and remove running containers |
 | `make clean` | Purge `__pycache__` and pytest artifacts |
+</details>
 
 ---
 
@@ -170,7 +216,8 @@ pytest
 
 ---
 
-## 🧪 API Testing & Example Payloads
+<details>
+  <summary>🧪 API Testing & Example Payloads</summary>
 
 When running the FastAPI server (`uvicorn gig_rights.main:app --reload`), visit [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) to access the interactive Swagger UI.
 
@@ -201,10 +248,12 @@ You can paste the sample payload below into the `POST/api/v1/calculate` endpoint
   ]
 }
 ```
+</details>
 
 ---
 
-## 📌 Developer Notes & Database Inspection
+<details>
+  <summary>📌 Developer Notes & Database Inspection</summary>
 
 - When you run the calculation commands or batch-process CSV files, records are automatically committed to a local SQLite database (`gig_rights.db` located at the project root).
 
@@ -229,11 +278,14 @@ db = SessionLocal()
 total_records = db.query(CalculationAuditDB).count()
 print(f"Total audit logs in database: {total_records}")
 ```
+</details>
 
 ---
 
-## ⚠️ Important Notes: 
+<details>
+  <summary>⚠️ Important Notes:<summary> 
 The audit log architecture is append-only to maintain UK statutory compliance traceability. Deleting or modifying individual calculation rows is strictly restricted at the repository layer.
+</details>
 
 ---
 
