@@ -25,6 +25,8 @@ class RolledUpPayCalculator(BaseHolidayCalculator):
     def calculate(
         self, worker: Worker, current_period: PayPeriod, **kwargs
     ) -> CalculationResult:
+        """Calculate holiday pay using the rolled-up pay method."""
+    
         if worker.worker_type == WorkerType.REGULAR_FIXED:
             logger.warning(
                 f"COMPLIANCE GUARD TRIGGERED | Worker: {worker.id} | "

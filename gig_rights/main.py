@@ -10,7 +10,8 @@ from gig_rights.db.session import Base, engine
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Automatically create SQLite database tables on server startup
+    """Automatically create SQLite database tables on server startup"""
+
     Base.metadata.create_all(bind=engine)
     yield
 

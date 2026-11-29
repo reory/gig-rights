@@ -20,7 +20,7 @@ class TestModelsUnit:
     def test_calculation_method_enum_values_and_str_inheritance(self):
         """
         CalculationMethod enum members behave as string
-        instances for JSON/SQL serialization.
+        instances for JSON/SQL serialisation.
         """
 
         assert CalculationMethod.STATUTORY_ACCRUAL_1207 == "12.07_percent_accrual"
@@ -65,7 +65,7 @@ class TestModelsUnit:
         assert "gross_pay" in str(exc_info.value)
 
     def test_worker_valid_instantiation_and_dump(self):
-        """Worker model instantiates correctly and serializes worker_type cleanly."""
+        """Worker model instantiates correctly and serialises worker_type cleanly."""
 
         worker = Worker(
             id="WORKER-001",
@@ -79,9 +79,9 @@ class TestModelsUnit:
         data = worker.model_dump()
         assert data["worker_type"] == "irregular_hours"
 
-    def test_calculation_result_serialization(self):
+    def test_calculation_result_serialisation(self):
         """
-        CalculationResult serializes to dictionary
+        CalculationResult serialises to dictionary
         cleanly with audit metadata intact.
         """
 
@@ -113,7 +113,7 @@ class TestModelsHypothesis:
             min_value=Decimal("0.00"), max_value=Decimal("100000.00"), places=2
         ),
     )
-    def test_hypothesis_pay_period_serialization_round_trip(
+    def test_hypothesis_pay_period_serialisation_round_trip(
         self, hours: Decimal, gross: Decimal
     ):
         """Any valid non-negative pay period must survive a dump and parse round-trip."""

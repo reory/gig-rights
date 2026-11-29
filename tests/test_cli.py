@@ -182,7 +182,7 @@ class TestCliCommands:
             ],
         )
 
-        # Normalize line wraps caused by Rich console output
+        # Normalise line wraps caused by Rich console output
         clean_stdout = " ".join(result.stdout.split())
 
         assert result.exit_code == 0

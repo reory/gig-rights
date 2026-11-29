@@ -52,10 +52,12 @@ compliance risk while simplifying payroll operations.
 ---
 
 ## 🚀 Key Features
+
 - **Statutory Classification Engine:**
 Automatically categorizes workers into regular_fixed, irregular_hours, or part_year based on contract terms and shift variability, protecting against unlawful rolled-up pay applications.
 
 ---
+
 <details>
   <summary>🧮 Multiple Calculation Strategies:</summary>
 
@@ -75,12 +77,14 @@ Comprehensive command-line utility for local operations and batch `CSV` payroll 
 Generates professional `ReportLab` compliance statements and payslip breakdowns.
 - **Rigorously Tested:** 
 Comprehensive unit tests and property-based invariant tests using pytest and hypothesis.
+
 </details>
 
 ---
 
 <details>
   <summary>📁 Project Directory Structure</summary>
+
 ```text
 gig-rights
 |
@@ -125,6 +129,7 @@ gig-rights
 ├── pyproject.toml         # Package definition & dependencies
 └── README.md              # Project overview
 ```
+
 </details>
 
 ---
@@ -137,14 +142,16 @@ gig-rights
 git clone https://github.com/reory/gig-rights.git
 cd gig-rights
 ```
-- Ensure Python 3.10+ is installed (configured via .python-version for Python 3.14 compatibility).
+- Ensure Python 3.14+ is installed (configured via .python-version for Python 3.14 compatibility).
 
 ### Install dependencies using pip:
+
 ```Bash
-pip install -e .
+uv sync
 ```
 
 ## 🖥️ Usage
+
 - Running the FastAPI Server
 - Start the API development server using Uvicorn:
 ```Bash
@@ -169,6 +176,7 @@ gig-rights calculate --worker-id W-001 --hours 37.5 --pay 750.0 --start 2026-07-
 ```Bash
 gig-rights batch-csv data/test_pay_periods.csv
 ```
+
 </details>
 
 ---
@@ -211,7 +219,7 @@ docker compose down
 ## 🧪 Testing & Code Coverage
 Run the Pytest suite with coverage reports using pytest:
 ```Bash
-pytest
+uv run pytest
 ```
 
 ---

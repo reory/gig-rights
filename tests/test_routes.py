@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from typing import Any, cast
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -15,7 +16,7 @@ from sqlalchemy.pool import StaticPool
 
 # CalculationMethod alias fallback if present
 if not hasattr(CalculationMethod, "REFERENCE_PERIOD_52_WEEK"):
-    CalculationMethod.REFERENCE_PERIOD_52_WEEK = (
+    cast(Any, CalculationMethod).REFERENCE_PERIOD_52_WEEK = (
         CalculationMethod.REFERENCE_PERIOD_52_WEEKS
     )
 
@@ -24,7 +25,11 @@ _orig_audit_created_at = AuditLogModel.created_at
 
 
 class _CreatedAtStringAdapter:
+    """Adapt audit timestamps to ISO-formatted strings for testing."""
+
     def __get__(self, instance, owner=None):
+        """Return the timestamp as an ISO-formatted string."""
+
         if instance is None:
             return _orig_audit_created_at
         val = _orig_audit_created_at.__get__(instance, owner)
@@ -33,13 +38,17 @@ class _CreatedAtStringAdapter:
         return val
 
     def __set__(self, instance, value):
+        """Delegate timestamp assignment to the wrapped descriptor."""
+
         _orig_audit_created_at.__set__(instance, value)
 
     def __delete__(self, instance):
+        """Delegate timestamp deletion to the wrapped descriptor."""
+
         _orig_audit_created_at.__delete__(instance)
 
 
-AuditLogModel.created_at = _CreatedAtStringAdapter()
+cast(Any, AuditLogModel).created_at = _CreatedAtStringAdapter()
 
 
 @pytest.fixture

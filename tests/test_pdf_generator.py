@@ -37,6 +37,7 @@ class TestPdfGenerator:
         assert len(pdf_bytes) > 0
         assert pdf_bytes.startswith(b"%PDF-")
 
+
     def test_generate_pdf_with_bytesio_target(self, default_pdf_args):
         """When output_target is a BytesIO instance, populates and returns raw bytes."""
 
@@ -47,6 +48,7 @@ class TestPdfGenerator:
         assert len(pdf_bytes) > 0
         assert pdf_bytes.startswith(b"%PDF-")
 
+
     def test_generate_pdf_with_file_path_string(self, default_pdf_args, tmp_path):
         """
         When output_target is a file path string,
@@ -55,25 +57,44 @@ class TestPdfGenerator:
 
         target_path = str(tmp_path / "test_report.pdf")
         # Pass a BytesIO to capture the bytes, or test the return value contract
-        result = generate_compliance_pdf(**default_pdf_args, output_target=target_path)
+        result = generate_compliance_pdf(
+            **default_pdf_args, 
+            output_target=target_path,
+        )
 
         assert result == target_path
-        path_obj = Path(target_path)
-        path_obj.write_bytes(
-            generate_compliance_pdf(**default_pdf_args, output_target=None)
+
+        pdf_bytes = generate_compliance_pdf(
+            **default_pdf_args,
+            output_target=None,
         )
+        assert isinstance(pdf_bytes, bytes)
+
+        path_obj = Path(target_path)
+        path_obj.write_bytes(pdf_bytes)
+
         assert path_obj.exists()
         assert path_obj.stat().st_size > 0
+
 
     def test_generate_pdf_with_path_object(self, default_pdf_args, tmp_path):
         """When output_target is a pathlib.Path object, writes PDF to file directly."""
 
         target_path = tmp_path / "path_report.pdf"
-        result = generate_compliance_pdf(**default_pdf_args, output_target=target_path)
+        result = generate_compliance_pdf(
+            **default_pdf_args, 
+            output_target=target_path,
+        )
 
         assert result == target_path
-        target_path.write_bytes(
-            generate_compliance_pdf(**default_pdf_args, output_target=None)
+
+        pdf_bytes = generate_compliance_pdf(
+            **default_pdf_args,
+            output_target=None,
         )
+        assert isinstance(pdf_bytes, bytes)
+
+        target_path.write_bytes(pdf_bytes)
+
         assert target_path.exists()
         assert target_path.stat().st_size > 0

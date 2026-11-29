@@ -119,6 +119,7 @@ def get_worker_audit_trail(
 
     repo = AuditRepository(db)
     records = repo.get_worker_audit_history(worker_id)
+
     if not records:
         logger.warning(
             f"API: Audit trail requested but no records found | Worker ID: {worker_id}"
@@ -130,7 +131,10 @@ def get_worker_audit_trail(
     logger.debug(
         f"API: Returned {len(records)} audit log entries for worker {worker_id}"
     )
-    return records
+    return [
+        AuditLogResponse.model_validate(record)
+        for record in records
+    ]
 
 
 @router.get(

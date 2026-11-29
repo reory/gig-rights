@@ -85,7 +85,12 @@ class TestWorkerClassifierUnit:
         """Pydantic should raise a ValidationError if hours_vary_by_contractor is omitted."""
 
         with pytest.raises(ValidationError):
-            ClassificationInput()
+            ClassificationInput.model_validate(
+                {
+                    "fixed_rotation_pattern": False,
+                    "unpaid_weeks_in_leave_year": False,
+                }
+            )
 
 
 class TestWorkerClassifierHypothesis:
@@ -100,6 +105,8 @@ class TestWorkerClassifierHypothesis:
     def test_hypothesis_classification_invariants(
         self, hours_vary: bool, fixed_rotation: bool, unpaid_weeks: bool
     ):
+        """Verify worker classification results remain internally consistent."""
+
         input_data = ClassificationInput(
             hours_vary_by_contractor=hours_vary,
             fixed_rotation_pattern=fixed_rotation,

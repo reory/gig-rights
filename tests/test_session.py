@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 class TestDbSession:
     """Unit tests for database session management and dependency injection."""
 
-    def test_engine_and_session_factory_initialized(self):
+    def test_engine_and_session_factory_initialised(self):
         """Verifies engine binding and SessionLocal instantiation."""
 
         assert engine is not None

@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 class WorkerType(str, Enum):
     """Statutory categories under UK holiday regulations.
-    Inheriting from (str, Enum) string comparison/JSON serialization
+    Inheriting from (str, Enum) string comparison/JSON serialisation
     out of the box while enforcing strict type-safety across the app.
     """
 
@@ -57,6 +57,8 @@ class WorkerClassifier:
 
     @staticmethod
     def classify(input_data: ClassificationInput) -> ClassificationResult:
+        """Classify a worker under statutory holiday pay rules."""
+
         logger.info(
             f"Evaluating worker classification | hours_vary: {input_data.hours_vary_by_contractor}, "
             f"fixed_rotation: {input_data.fixed_rotation_pattern}, "

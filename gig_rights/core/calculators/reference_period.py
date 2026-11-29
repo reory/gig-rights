@@ -17,6 +17,7 @@ class ReferencePeriodCalculator(BaseHolidayCalculator):
     def calculate(
         self, worker: Worker, current_period: PayPeriod, **kwargs
     ) -> CalculationResult:
+        """Calculate holiday pay using the 52-week reference period method."""
 
         historical_periods: list[PayPeriod] = kwargs.get("historical_periods", [])
         requested_leave_hours: Decimal = kwargs.get(

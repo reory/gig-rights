@@ -20,6 +20,8 @@ class AccrualCalculator(BaseHolidayCalculator):
     def calculate(
         self, worker: Worker, current_period: PayPeriod, **kwargs
     ) -> CalculationResult:
+        """Calculate statutory holiday entitlement using the 12.07% accrual method."""
+
         entitlement_hours = (
             current_period.hours_worked * STATUTORY_ACCRUAL_RATE
         ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
