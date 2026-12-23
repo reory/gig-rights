@@ -2,6 +2,9 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
 from gig_rights.core.models import (
     CalculationMethod,
     CalculationResult,
@@ -11,8 +14,6 @@ from gig_rights.core.models import (
 )
 from gig_rights.db.models import Base, WorkerModel
 from gig_rights.db.repository import AuditRepository
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
 
 
 @pytest.fixture
@@ -21,6 +22,7 @@ def db_session():
     Provides a fresh in-memory SQLite database session
     for each test and disposes of the engine.
     """
+
     engine = create_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)
     TestingSessionLocal = sessionmaker(bind=engine)

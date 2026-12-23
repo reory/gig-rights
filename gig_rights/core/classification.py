@@ -1,4 +1,5 @@
-"""Decision-support rules engine for UK worker classification under statutory rules.
+"""
+Decision-support rules engine for UK worker classification under statutory rules.
 Distinguishes between:
 - Regular/Fixed hours workers
 - Irregular-hours workers (eligible for 12.07% statutory accrual & rolled-up pay)

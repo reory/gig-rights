@@ -1,28 +1,61 @@
-"""Database engine and session configuration using SQLAlchemy 2.0."""
+"""Database engine and session configuration."""
 
-from sqlalchemy import create_engine
+import os
+
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-# Default SQLite database file; easily swapped for PostgreSQL in production
-DATABASE_URL = "sqlite:///./gig_rights.db"
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///./gig_rights.db",
+)
+
+is_sqlite = DATABASE_URL.startswith("sqlite")
 
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False},  # Required for SQLite concurrency
-    echo=False,  # Set True to output raw SQL during debugging
+    connect_args=(
+        {"check_same_thread": False}
+        if is_sqlite
+        else {}
+    ),
+    echo=False,
 )
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+if is_sqlite:
+
+    @event.listens_for(engine, "connect")
+    def enable_sqlite_foreign_keys(
+        dbapi_connection,
+        connection_record,
+    ):
+        """Enable foreign-key enforcement for each SQLite connection."""
+
+        cursor = dbapi_connection.cursor()
+
+        try:
+            cursor.execute("PRAGMA foreign_keys=ON")
+        finally:
+            cursor.close()
+
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine,
+)
 
 
 class Base(DeclarativeBase):
-    """Declarative base class for all SQLAlchemy ORM models."""
+    """Declarative base for SQLAlchemy models."""
 
 
 def get_db():
-    """FastAPI dependency yielding a thread-safe database session."""
+    """Yield a database session and close it after use."""
 
     db = SessionLocal()
+
     try:
         yield db
     finally:

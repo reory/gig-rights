@@ -2,6 +2,10 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+from pydantic import ValidationError
+
 from gig_rights.core.classification import WorkerType
 from gig_rights.core.models import (
     CalculationMethod,
@@ -9,9 +13,6 @@ from gig_rights.core.models import (
     PayPeriod,
     Worker,
 )
-from hypothesis import given, settings
-from hypothesis import strategies as st
-from pydantic import ValidationError
 
 
 class TestModelsUnit:

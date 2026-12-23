@@ -2,6 +2,9 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
 from gig_rights.core.calculators.accrual import (
     STATUTORY_ACCRUAL_RATE,
     AccrualCalculator,
@@ -12,8 +15,6 @@ from gig_rights.core.models import (
     Worker,
     WorkerType,
 )
-from hypothesis import given, settings
-from hypothesis import strategies as st
 
 
 @pytest.fixture
@@ -43,6 +44,7 @@ def sample_period():
 class TestAccrualCalculatorUnit:
     """Unit tests for deterministic edge cases and explicit expectations."""
 
+
     def test_accrual_calculation_standard_hours(self, sample_worker, sample_period):
         """Verifies statutory accrual calculation yields expected entitlement hours."""
 
@@ -54,6 +56,7 @@ class TestAccrualCalculatorUnit:
         assert result.holiday_pay_due == Decimal("0.00")
         assert result.method_used == CalculationMethod.STATUTORY_ACCRUAL_1207
         assert result.worker_id == "WORKER-001"
+
 
     def test_accrual_calculation_zero_hours(self, sample_worker):
         """Verifies zero accrual is returned when zero hours are worked."""
@@ -70,6 +73,7 @@ class TestAccrualCalculatorUnit:
         assert result.entitlement_hours == Decimal("0.00")
         assert result.holiday_pay_due == Decimal("0.00")
 
+
     def test_accrual_rounding_half_up_boundary(self, sample_worker):
         """Verifies accrual correctly rounds half-up boundary values."""
 
@@ -84,6 +88,7 @@ class TestAccrualCalculatorUnit:
         result = calculator.calculate(sample_worker, period)
 
         assert result.entitlement_hours == Decimal("1.21")
+
 
     def test_audit_metadata_structure(self, sample_worker, sample_period):
         """

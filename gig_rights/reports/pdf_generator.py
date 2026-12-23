@@ -32,7 +32,12 @@ def generate_compliance_pdf(
     Generates a professional PDF compliance statement & holiday pay breakdown.
     """
 
-    buffer = output_target if isinstance(output_target, BytesIO) else BytesIO()
+    buffer = (
+        output_target 
+        if isinstance(output_target, BytesIO) 
+        else BytesIO()
+    )
+
     doc = SimpleDocTemplate(
         buffer,
         pagesize=A4,
@@ -202,8 +207,10 @@ def generate_compliance_pdf(
     # Build PDF
     doc.build(story)
 
-    if output_target is None or isinstance(output_target, BytesIO):
-        buffer.seek(0)
-        return buffer.getvalue()
-    elif isinstance(output_target, (str, Path)):
+    if isinstance(output_target, (str, Path)):
+        target_path = Path(output_target)
+        target_path.write_bytes(buffer.getvalue())
         return output_target
+
+    buffer.seek(0)
+    return buffer.getvalue()

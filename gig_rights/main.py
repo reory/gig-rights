@@ -4,6 +4,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+# Register ORM models before database initialisation.
+import gig_rights.db.models  # noqa
 from gig_rights.api.routes import router as api_router
 from gig_rights.db.session import Base, engine
 
@@ -18,7 +20,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="GigRights API",
-    description="UK Statutory Holiday Entitlement Calculation Engine & Audit Trail (2026 Rules)",
+    description=(
+        "UK Statutory Holiday Entitlement "
+        "Calculation Engine & Audit Trail (2026 Rules)"
+    ),
     version="1.0.0",
     lifespan=lifespan,
 )

@@ -1,8 +1,9 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-from gig_rights.db.session import Base, SessionLocal, engine, get_db
 from sqlalchemy.orm import Session
+
+from gig_rights.db.session import Base, SessionLocal, engine, get_db
 
 
 class TestDbSession:

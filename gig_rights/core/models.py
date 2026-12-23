@@ -5,7 +5,7 @@ from decimal import Decimal
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from gig_rights.core.classification import WorkerType
 
@@ -28,6 +28,17 @@ class PayPeriod(BaseModel):
     end_date: date
     hours_worked: Decimal = Field(ge=Decimal("0.0"))
     gross_pay: Decimal = Field(ge=Decimal("0.0"))
+
+    @model_validator(mode="after")
+    def validate_dates(self):
+        """Ensure the pay period has a valid date range."""
+
+        if self.end_date < self.start_date:
+            raise ValueError(
+                "Pay period end date cannot precede start date."
+            )
+
+        return self
 
 
 class Worker(BaseModel):

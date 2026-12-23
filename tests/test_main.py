@@ -2,6 +2,7 @@ from unittest.mock import patch
 
 import pytest  # noqa
 from fastapi.testclient import TestClient
+
 from gig_rights.main import app
 
 

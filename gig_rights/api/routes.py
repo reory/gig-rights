@@ -55,11 +55,15 @@ def calculate_holiday_rights(
     )
 
     repo = AuditRepository(db)
-    repo.get_or_create_worker(worker)
+    
 
     try:
+        # Stage worker profile within the transaction.
+        repo.get_or_create_worker(worker)
+
         # Select strategy pattern instance based on calculation method
         if payload.method == CalculationMethod.STATUTORY_ACCRUAL_1207:
+
             logger.debug(
                 "API: Executing Statutory Accrual (12.07%) calculator strategy"
             )
@@ -90,22 +94,44 @@ def calculate_holiday_rights(
                 detail=f"Unsupported calculation method: {payload.method}",
             )
 
+        # Save to append-only audit log
+        repo.log_calculation(result, payload.current_period)
+
+        logger.success(
+            f"API: Calculation logged successfully for worker | " 
+            f" Worker ID: {payload.worker_id}"
+        )
+
+        return result
+
     except ValueError as err:
+        db.rollback()
+
         # Catches statutory compliance violations (e.g. rolled-up pay for fixed workers)
         logger.warning(
-            f"API: Compliance guard triggered | Worker ID: {payload.worker_id} | Error: {err}"
+            f"API: Compliance guard triggered | "
+            f"Worker ID: {payload.worker_id} | "
+            f"Error: {err}"
         )
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(err)
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, 
+            detail=str(err)
+        ) from err
+
+    except HTTPException:
+        db.rollback()
+        raise
+
+    except Exception:
+        db.rollback()
+        
+        logger.exception(
+            "API: Unexpected calculation failure "
+            f"Worker ID: {payload.worker_id}"
         )
 
-    # Save to append-only audit log
-    repo.log_calculation(result, payload.current_period)
-    logger.success(
-        f"API: Calculation logged successfully for worker {payload.worker_id}"
-    )
+        raise
 
-    return result
 
 
 @router.get("/audit/{worker_id}", response_model=list[AuditLogResponse])

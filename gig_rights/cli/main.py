@@ -118,8 +118,28 @@ def calculate_cmd(
 ):
     """Run a single statutory calculation and commit the entry to the audit log."""
     logger.info(
-        f"Initiating single calculaton | Worker ID: {worker_id} | Method: {method.value}"
+        f"Initiating single calculaton | " 
+        f"Worker ID: {worker_id} | "
+        f"Method: {method.value}"
     )
+
+    # Reject unsupported methods before accessing the database
+    if method not in (
+        CalculationMethod.STATUTORY_ACCRUAL_1207,
+        CalculationMethod.ROLLED_UP_PAY,
+    ):
+        logger.error(
+            f"Unsupported CLI calculation method: {method.value}"
+        )
+
+        console.print(
+            "[bold red]"
+            "Use API for 52-week reference period calculations."
+            "[bold red]"
+        )
+
+        raise typer.Exit(code=1)
+
     init_db()
 
     start_date = datetime.strptime(period_start, "%Y-%m-%d").date()  # noqa: DTZ007
@@ -139,6 +159,7 @@ def calculate_cmd(
     )
 
     db = SessionLocal()
+
     try:
         repo = AuditRepository(db)
         repo.get_or_create_worker(worker)
@@ -146,9 +167,11 @@ def calculate_cmd(
         if method == CalculationMethod.STATUTORY_ACCRUAL_1207:
             calc = AccrualCalculator()
             res = calc.calculate(worker, pay_period)
+
         elif method == CalculationMethod.ROLLED_UP_PAY:
             calc = RolledUpPayCalculator()
             res = calc.calculate(worker, pay_period)
+
         else:
             logger.error(
                 f"Unsupoorted CLI calculation method requested: {method.value}"
@@ -157,6 +180,7 @@ def calculate_cmd(
                 "[bold red]Use API or batch mode for 52-week "
                 "reference period calculations.[/bold red]"
             )
+
             raise typer.Exit(code=1)
 
         repo.log_calculation(res, pay_period)
@@ -167,8 +191,13 @@ def calculate_cmd(
         console.print(f"Holiday Pay Due: [bold]£{res.holiday_pay_due}[/bold]")
 
     except ValueError as err:
+        db.rollback()
+
         logger.error(f"Compliance Violation error: {err}")
         console.print(f"[bold red]Compliance Violation Error:[/bold red] {err}")
+
+        raise typer.Exit(code=1) from err
+
     finally:
         db.close()
 

@@ -2,8 +2,9 @@ import csv
 from unittest.mock import MagicMock, patch
 
 import pytest  # noqa
-from gig_rights.cli.main import app
 from typer.testing import CliRunner
+
+from gig_rights.cli.main import app
 
 runner = CliRunner()
 
@@ -64,7 +65,7 @@ class TestCliCommands:
             [
                 "calculate",
                 "--worker-id",
-                "WORKER-001",
+                "WORKER-UNSUPPORTED-METHOD",
                 "--hours",
                 "37.5",
                 "--pay",
@@ -144,7 +145,7 @@ class TestCliCommands:
         )
 
         assert result.exit_code == 1
-        assert "Use API or batch mode" in result.stdout
+        assert "Use API for 52-week" in result.stdout
 
     @patch("gig_rights.cli.main.RolledUpPayCalculator")
     @patch("gig_rights.cli.main.SessionLocal")
@@ -185,7 +186,7 @@ class TestCliCommands:
         # Normalise line wraps caused by Rich console output
         clean_stdout = " ".join(result.stdout.split())
 
-        assert result.exit_code == 0
+        assert result.exit_code == 1
         assert "Compliance Violation Error:" in clean_stdout
         assert "unlawful for fixed-hours workers" in clean_stdout
 
@@ -196,7 +197,11 @@ class TestCliCommands:
     def test_batch_csv_command_processes_file(
         self, mock_repo_cls, mock_init_db, mock_session_cls, tmp_path
     ):
-        """Batch CSV command reads rows, calculates accrual, and records audit entries."""
+        """
+        Batch CSV command reads rows, calculates accrual, 
+        and records audit entries.
+        """
+
         mock_repo = MagicMock()
         mock_repo_cls.return_value = mock_repo
 

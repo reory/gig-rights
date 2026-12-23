@@ -1,68 +1,75 @@
-# Contributing to Gig-Rights
+# 🤝 Contributing to Gig-Rights
 
-Thanks for taking the time to contribute to **Gig-Rights**! 
+Contributions, bug reports and suggestions are welcome!
+
+Gig-Rights is a Python-based UK statutory holiday calculation and audit engine, focused on accuracy, maintainability and transparent business logic.
 
 ---
 
-## 🚀 Development Setup
+## 🛠️ Development Setup
 
-### **Fork & clone the repository:**
+Clone the repository:
+
 ```bash
-git clone [https://github.com/reory/gig-rights.git](https://github.com/reory/gig-rights.git)
+git clone https://github.com/reory/gig-rights.git
 cd gig-rights
 ```
-### Set up your environment:
 
-- Local Python:
-```Bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -e .
-```
+Install dependencies using Python 3.14 and uv:
 
-### Docker (Recommended):
-
-```Bash
-make up
+```bash
+uv sync --group dev
 ```
 
 ---
 
-## 🛠️ Guidelines & Code Standards
-Branching: Create a descriptive branch name (feature/short-description or fix/issue-description).
+## 🧪 Quality Checks
 
-### Code Style: 
-- Follow PEP 8 and use explicit Python type hints.
+Before submitting changes, run:
 
-### Audit Integrity: 
-- Ensure any core domain or database changes maintain the append-only audit trail required for compliance.
-
-### Testing: 
-- All new features or bug fixes must include corresponding pytest tests.
-
-### 🧪 Running Quality Checks
-Run the test suite locally or inside Docker before opening a PR:
-
-### Run tests locally
-```Bash
-pytest
+```bash
+make check
 ```
 
-### Or run tests in Docker
+Or test individually:
+
+```bash
+make test
+make lint
+```
+
+Docker tests are also available:
+
 ```bash
 make test-docker
 ```
 
 ---
 
-## 📥 Submitting a Pull Request
-- Push your branch to your fork:
+## 📋 Contribution Guidelines
 
-```Bash
-git push origin feature/your-feature-name
-```
-- Open a Pull Request targeting the main branch.
+- Follow PEP 8 and use Python type hints.
+- Keep calculation logic deterministic and testable.
+- Use `Decimal` for financial calculations.
+- Preserve append-only audit integrity.
+- Include tests for new features and bug fixes.
+- Update documentation when behaviour changes.
+- Validate statutory rule changes against authoritative UK guidance.
+- Do not introduce AI or machine learning dependencies.
 
-- Include a short summary of the changes and link any related issues.
+---
 
-- Happy coding 😊
+## 🚀 Pull Requests
+
+1. Create a descriptive feature or fix branch.
+2. Make focused changes with appropriate tests.
+3. Run the quality checks.
+4. Submit a pull request explaining your changes.
+
+---
+
+## 📜 Licence
+
+By contributing, you agree that your contributions will be distributed under the project's MIT Licence.
+
+Thanks for helping improve Gig-Rights! 😊
