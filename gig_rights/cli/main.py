@@ -6,6 +6,7 @@ and batch CSV processing.
 import csv
 from datetime import datetime
 from decimal import Decimal
+from enum import Enum
 from pathlib import Path
 from typing import Annotated
 
@@ -20,6 +21,8 @@ from gig_rights.core.classification import ClassificationInput, WorkerClassifier
 from gig_rights.core.models import CalculationMethod, PayPeriod, Worker, WorkerType
 from gig_rights.db.repository import AuditRepository
 from gig_rights.db.session import Base, SessionLocal, engine
+from gig_rights.reports.csv_exporter import generate_audit_csv
+from gig_rights.reports.excel_exporter import generate_audit_excel
 
 app = typer.Typer(
     name="gig-rights",
@@ -268,6 +271,122 @@ def batch_csv_cmd(
         console.print(f"[bold red]Batch Processing Error:[bold red] {err}")
     finally:
         db.close()
+
+
+class AuditExportFormat(str, Enum):
+    """Supported audit export file formats."""
+
+    CSV = "csv"
+    EXCEL = "excel"
+
+@app.command("export-audit")
+def export_audit_cmd(
+    worker_id: Annotated[
+        str,
+        typer.Argument(
+            help="Worker identifier to export.",
+        ),
+    ],
+    export_format: Annotated[
+        AuditExportFormat,
+        typer.Option(
+            "--format",
+            "-f",
+            help="Export format: csv or excel.",
+        ),
+    ] = AuditExportFormat.CSV,
+    output: Annotated[
+        Path | None,
+        typer.Option(
+            "--output",
+            "-o",
+            help="Optional destination file path.",
+        ),
+    ] = None,
+):
+    """Export a worker's audit history to CSV or Excel."""
+    logger.info(
+        f"CLI: Audit export requested | "
+        f"Worker: {worker_id} | Format: {export_format.value}"
+    )
+
+    init_db()
+
+    extension = (
+        ".csv"
+        if export_format == AuditExportFormat.CSV
+        else ".xlsx"
+    )
+
+    output_path = output or Path(
+        f"GigRights_Audit_{worker_id}{extension}"
+    )
+
+    if output_path.suffix.lower() != extension:
+        console.print(
+            "[bold red]Output file extension does not "
+            "match the selected export format.[/bold red]"
+        )
+        raise typer.Exit(code=1)
+
+    db = SessionLocal()
+
+    try:
+        repository = AuditRepository(db)
+
+        records = repository.get_worker_audit_history(worker_id)
+
+        if not records:
+            console.print(
+                f"[yellow]No audit records found for "
+                f"worker: {worker_id}[/yellow]"
+            )
+            raise typer.Exit(code=1)
+
+        if export_format == AuditExportFormat.CSV:
+            content = generate_audit_csv(records).encode(
+                "utf-8-sig"
+            )
+        else:
+            content = generate_audit_excel(records)
+
+        # Release the database session before writing the file.
+        db.rollback()
+
+    finally:
+        db.close()
+
+    try:
+        with output_path.open("xb") as file:
+            file.write(content)
+
+    except FileExistsError as err:
+        console.print(
+            f"[bold red]Output file already exists: "
+            f"{output_path}[/bold red]"
+        )
+        raise typer.Exit(code=1) from err
+
+    except OSError as err:
+        logger.error(f"CLI: Audit export failed | {err}")
+        console.print(
+            f"[bold red]Unable to write export: "
+            f"{err}[/bold red]"
+        )
+        raise typer.Exit(code=1) from err
+
+    logger.success(
+        f"CLI: Audit export completed | "
+        f"Worker: {worker_id} | File: {output_path}"
+    )
+
+    console.print(
+        "[bold green]Audit export completed successfully![/bold green]"
+    )
+
+    console.print(f"Worker: {worker_id}")
+    console.print(f"Records exported: {len(records)}")
+    console.print(f"File: {output_path}")
 
 
 if __name__ == "__main__":

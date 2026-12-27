@@ -23,6 +23,7 @@ def generate_audit_csv(records: Iterable[AuditLogModel]) -> str:
 
     writer.writerow(AUDIT_EXPORT_HEADERS)
 
-    writer.writerow(iter_audit_export_rows(iter(records)))
-
-    return output.getvalue()
+    for row in iter_audit_export_rows(iter(records)):
+        writer.writerow(row)
+        
+        return output.getvalue()

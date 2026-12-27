@@ -292,6 +292,58 @@ git clone https://github.com/reory/gig-rights.git
 cd gig-rights
 ```
 
+#### 3. Quick Start: CLI Commands
+
+Gig-Rights provides a command-line interface for worker classification,
+holiday calculations, batch processing and audit exports.
+
+**Display available commands:**
+
+```powershell
+uv run gig-rights --help
+```
+
+**Classify a worker:**
+
+```powershell
+uv run gig-rights classify --hours 0 --unpaid-weeks
+```
+
+**Calculate holiday entitlement:**
+
+```powershell
+uv run gig-rights calculate --worker-id W-001 --name "Example Worker" --type irregular_hours --method 12.07_percent_accrual --hours 37.5 --pay 750.00 --start 2026-07-01 --end 2026-07-07
+```
+
+**Process batch calculations:**
+
+```powershell
+uv run gig-rights batch-csv data/test_pay_periods.csv
+```
+
+**Export audit records to CSV:**
+
+```powershell
+uv run gig-rights export-audit W-001 --format csv
+```
+
+**Export audit records to Excel:**
+
+```powershell
+uv run gig-rights export-audit W-001 --format excel
+```
+
+**Specify a custom export filename:**
+
+```powershell
+uv run gig-rights export-audit W-001 --format excel --output audit.xlsx
+```
+
+Audit exports preserve recorded calculation values and metadata without
+modifying existing database records.
+
+Use `--help` with any command to view its available options.
+
 ### 2. Install Dependencies
 
 The project uses `uv` for local dependency management.

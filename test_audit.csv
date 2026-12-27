@@ -1,0 +1,2 @@
+﻿audit_id,worker_id,created_at,method_used,pay_period_start,pay_period_end,hours_worked,gross_pay,entitlement_hours,holiday_pay_due,audit_metadata
+417c9491-cb86-4cfd-9720-304f6ce0b702,W-001,2026-12-27T14:56:26.036298,rolled_up_pay,2026-07-01,2026-07-07,37.5,750.0,4.53,90.53,"{""accrual_rate_used"": ""0.1207"", ""compliance_note"": ""Must be separately itemised on the worker's payslip."", ""gross_pay"": ""750.0"", ""itemised_uplift_amount"": ""90.53""}"

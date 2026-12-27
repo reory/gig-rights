@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 from typing import Annotated
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from loguru import logger
@@ -19,6 +20,8 @@ from gig_rights.core.classification import (
 from gig_rights.core.models import CalculationMethod, CalculationResult, Worker
 from gig_rights.db.repository import AuditRepository
 from gig_rights.db.session import get_db
+from gig_rights.reports.csv_exporter import generate_audit_csv
+from gig_rights.reports.excel_exporter import generate_audit_excel
 from gig_rights.reports.pdf_generator import generate_compliance_pdf
 
 router = APIRouter(prefix="/api/v1", tags=["Statutory Holiday Rights"])
@@ -133,7 +136,6 @@ def calculate_holiday_rights(
         raise
 
 
-
 @router.get("/audit/{worker_id}", response_model=list[AuditLogResponse])
 def get_worker_audit_trail(
     worker_id: str,
@@ -233,5 +235,109 @@ def download_worker_pdf_report(
         media_type="application/pdf",
         headers={
             "Content-Disposition": f'attachment; filename="GigRights_Report_{worker_id}.pdf"'
+        },
+    )
+
+
+@router.get(
+    "/audit/{worker_id}/export/csv",
+    response_class=Response,
+    response={
+        200: {
+            "content": {"text/csv": {}},
+            "description": "Download worker audit history as CSV.",
+        },
+        404: {
+            "description": "No audit records found.",
+        },
+    },
+)
+def download_worker_audit_csv(
+    worker_id: str,
+    db: Annotated[Session, Depends(get_db)],
+) -> Response:
+    """Download a worker's recorded audit history as CSV."""
+
+    logger.info(f"API: CSV audit export requested | Worker: {worker_id}")
+
+    repository = AuditRepository(db)
+
+    records = repository.get_worker_audit_history(worker_id)
+
+    if not records:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"No audit records found for worker ID: {worker_id}"
+        )
+
+    content = generate_audit_csv(records)
+
+    filename = f"GigRights_Audit_{worker_id}.csv"
+
+    logger.success(f"API: CSV audit export generated | Worker: {worker_id}")
+
+    return Response(
+        content=content.encode("utf-8-sig"),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": (
+                f"attachment; filename*=UTF-8''{quote(filename, safe='')}"
+            ),
+            "Cache_Control": "no-store",
+        },
+    )
+
+
+@router.get(
+    "/audit/{worker_id}/export/excel",
+    response_class=Response,
+    responses={
+        200: {
+            "content": {
+                "application/vnd.openxmlformats-officedocument."
+                "spreadsheetml.sheet": {}
+            },
+            "description": "Download worker audit history as Excel.",
+        },
+        404: {
+            "description": "No audit records found.",
+        },
+    },
+)
+def download_worker_audit_excel(
+    worker_id: str,
+    db: Annotated[Session, Depends(get_db)],
+) -> Response:
+    """Download a worker's recorded audit history as Excel."""
+
+    logger.info(f"API: Excel audit export requested | Worker: {worker_id}")
+
+    repository = AuditRepository(db)
+
+    records = repository.get_worker_audit_history(worker_id)
+
+    if not records:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"No audit records found for worker ID: {worker_id}",
+        )
+
+    content = generate_audit_excel(records)
+
+    filename = f"GigRights_audit_{worker_id}.xlsx"
+
+    logger.success(f"API: Excel audit export generated | Worker: {worker_id}")
+
+    return Response(
+        content=content,
+        media_type=(
+            "application/vnd.openxmlformats-officedocument."
+            "spreadsheetml.sheet"
+        ),
+        headers={
+            "Content-Disposition": (
+                f"attachment; filename*=UTF-8''{quote(filename, safe='')}"
+            ),
+            "Cache_Control": "no-store",
         },
     )
