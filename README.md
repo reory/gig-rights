@@ -17,10 +17,6 @@ It provides worker classification, holiday entitlement calculations, historical 
 
 Built with **Python 3.14, FastAPI, Pydantic, SQLAlchemy, SQLite, Typer and ReportLab**, Gig-Rights is designed around separation of concerns, decimal-based financial calculations and traceable calculation records.
 
-> **Project status:** Development and testing.
->
-> Gig-Rights is a decision-support and calculation prototype. It is not certified payroll software or a substitute for professional employment-law advice. Statutory calculations must be independently verified before use with real payroll data.
-
 ---
 
 ## 📑 Table of Contents
@@ -263,6 +259,7 @@ gig-rights/
 ├── pyproject.toml
 └── README.md
 ```
+
 </details>
 
 ---
@@ -1039,7 +1036,7 @@ Additional work is required for production configuration, security, operational 
 
 ## 🛣️ Roadmap Features
 
-- [ ] **Audit Exports:** Develop structured CSV and XML audit exports, with any official compliance requirements independently validated.
+- [ ] **Audit Exports:** Develop structured CSV and Excel audit exports, with any official compliance requirements independently validated.
 - [ ] **Anomaly Detection:** Identify unusual pay or working-hour patterns.
 - [ ] **Performance Optimisation:** Profile the calculation engine and investigate optimisations where justified.
 - [ ] **Statutory Rules Review:** Expand tests and validation against authoritative UK guidance.
