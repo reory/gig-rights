@@ -42,3 +42,7 @@ htmlcov/
 
 .DS_Store
 Thumbs.db
+
+# Generated audit exports
+test_audit*.csv
+test_audit*.xlsx
