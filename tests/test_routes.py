@@ -6,15 +6,14 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
-
 from gig_rights.api.routes import calculate_holiday_rights
 from gig_rights.core.models import CalculationMethod, WorkerType
 from gig_rights.db.models import Base
 from gig_rights.db.session import get_db
 from gig_rights.main import app
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
 
 @pytest.fixture

@@ -4,10 +4,9 @@ import json
 from io import BytesIO
 
 import pytest
-from openpyxl import load_workbook
-
 from gig_rights.reports.excel_exporter import generate_audit_excel
 from gig_rights.reports.export_schema import AUDIT_EXPORT_HEADERS
+from openpyxl import load_workbook
 
 
 @pytest.fixture

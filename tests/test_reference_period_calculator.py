@@ -4,9 +4,6 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
-from hypothesis import given, settings
-from hypothesis import strategies as st
-
 from gig_rights.core.calculators.reference_period import (
     ReferencePeriodCalculator,
 )
@@ -16,6 +13,8 @@ from gig_rights.core.models import (
     Worker,
     WorkerType,
 )
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 
 @pytest.fixture

@@ -7,6 +7,8 @@ Contains:
 - SQLite audit immutability triggers
 """
 
+from __future__ import annotations
+
 import uuid
 from datetime import UTC, date, datetime
 from decimal import Decimal

@@ -4,9 +4,6 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session
-
 from gig_rights.core.classification import WorkerType
 from gig_rights.core.models import (
     CalculationMethod,
@@ -16,6 +13,8 @@ from gig_rights.core.models import (
 )
 from gig_rights.db.models import Base
 from gig_rights.db.repository import AuditRepository
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
 
 @pytest.fixture

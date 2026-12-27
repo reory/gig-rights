@@ -3,16 +3,15 @@
 from datetime import date
 from decimal import Decimal
 
-import pytest
-from pydantic import ValidationError
-
 import gig_rights.db.models  # noqa: F401
+import pytest
 from gig_rights.core.calculators.reference_period import (
     ReferencePeriodCalculator,
 )
 from gig_rights.core.classification import WorkerType
 from gig_rights.core.models import PayPeriod, Worker
 from gig_rights.db.session import Base
+from pydantic import ValidationError
 
 
 def test_orm_tables_registered():

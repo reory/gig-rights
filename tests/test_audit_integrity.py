@@ -4,15 +4,6 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-from sqlalchemy import (
-    create_engine,
-    delete,
-    select,
-    update,
-)
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
-
 from gig_rights.core.classification import WorkerType
 from gig_rights.core.models import (
     CalculationMethod,
@@ -26,6 +17,14 @@ from gig_rights.db.models import (
     WorkerModel,
 )
 from gig_rights.db.repository import AuditRepository
+from sqlalchemy import (
+    create_engine,
+    delete,
+    select,
+    update,
+)
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 
 @pytest.fixture

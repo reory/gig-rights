@@ -2,9 +2,6 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-from hypothesis import given, settings
-from hypothesis import strategies as st
-
 from gig_rights.core.calculators.accrual import (
     STATUTORY_ACCRUAL_RATE,
     AccrualCalculator,
@@ -15,6 +12,8 @@ from gig_rights.core.models import (
     Worker,
     WorkerType,
 )
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 
 @pytest.fixture
