@@ -1036,7 +1036,7 @@ Additional work is required for production configuration, security, operational 
 
 ## 🛣️ Roadmap Features
 
-- [ ] **Audit Exports:** Develop structured CSV and Excel audit exports, with any official compliance requirements independently validated.
+- [x] **Audit Exports:** Develop structured CSV and Excel audit exports, with any official compliance requirements independently validated.
 - [ ] **Anomaly Detection:** Identify unusual pay or working-hour patterns.
 - [ ] **Performance Optimisation:** Profile the calculation engine and investigate optimisations where justified.
 - [ ] **Statutory Rules Review:** Expand tests and validation against authoritative UK guidance.
